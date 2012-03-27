@@ -6,6 +6,7 @@ This page tells you what you need to do to install the Litus software, besides s
 # Step 1
 
 The Litus projects requires quite a few programs to be installed:
+
 * apache2 (or any other web server with php)
 * php5 (php5.4 is required to use all features)
 * postgresql
