@@ -1,3 +1,5 @@
+# Installation
+
 # Why do we need this page?
 
 The reason we need this page is quite simple. This project is more than just php code. It requires more than just access to the php code. The database has to be created, the apache user (www-data on linux) needs permission to read all the code and permission to write to parts of it.
