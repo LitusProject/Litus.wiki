@@ -7,12 +7,12 @@ This page tells you what you need to do to install the Litus software, besides s
 
 The Litus projects requires quite a few programs to be installed:
 
-* apache2 (or any other web server with php)
-* php5 (php5.4 is required to use all features)
-* postgresql
-* phppgadmin (not mandatory, but it's advised to install this if you want to access the database yourself)
-* fop (not mandatory, but needed to generate .pdfs, which is done in the cudi module, the br module...)
-* npm with less
+* Apache 2 (or any other web server with php)
+* PHP5 (PHP5.4 is required to use all features)
+* PostgreSQL
+* phpPgAdmin (not mandatory, but it's advised to install this if you want to access the database yourself)
+* FOP (not mandatory, but needed to generate .pdfs, which is done in the cudi module, the br module...)
+* NPM with LESS
 
 To install these, please look for tutorials on the internet.
 
