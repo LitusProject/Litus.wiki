@@ -1,3 +1,3 @@
 Welcome to the Litus wiki!
 
-[features](Features)
+[features](wiki/Features)
