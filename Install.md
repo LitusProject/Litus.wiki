@@ -3,7 +3,7 @@
 The reason we need this page is quite simple. This project is more than just php code. It requires more than just access to the php code. The database has to be created, the apache user (www-data on linux) needs permission to read all the code and permission to write to parts of it.
 This page tells you what you need to do to install the Litus software, besides simply checking out the code.
 
-# Step 1
+# Step 1: Install
 
 The Litus projects requires quite a few programs to be installed:
 
@@ -13,3 +13,31 @@ The Litus projects requires quite a few programs to be installed:
 * phppgadmin (not mandatory, but it's advised to install this if you want to access the database yourself)
 * fop (not mandatory, but needed to generate .pdfs, which is done in the cudi module, the br module...)
 * npm with less
+
+To install these, please look for tutorials on the internet.
+
+# Step 2: Checkout & Config
+
+Download the code of the project.
+For the database the config parameters are located in */litus/config/autoload/mistdoctrine.config.php*
+
+# Step 3: Fix Permissions
+
+The user www-data needs (at least) rw- permission in the resources directory. This can be done via either ACLs or just by chowning the directory to the www-data user.
+The www-data user needs write permissions in /litus/data/ and all its files. Not doing this will not cause the application to fail, but it will generate a lot of warnings.
+
+# Step 4: Initialize Database
+
+Use the following command to create the structure of the database in postgres.
+
+    bin/MistDoctrine/doctrine orm:schema-tool:create
+
+or
+
+    bin/MistDoctrine/doctrine orm:schema-tool:update --force
+
+# Step 5: Install Bundles
+
+The structure of your database will be created by Doctrine, but Doctrine doesn't have default values. To install these go to the following URL:
+
+    http://litus/admin/install/{bundleName}
