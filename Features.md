@@ -1,3 +1,5 @@
+# Main List
+
 * User info management
 
     Shibboleth
@@ -29,3 +31,13 @@
 * Financial overview
 * Interface for the pressman
 * Printers
+
+# Three Interfaces
+
+* Central interface for Acco, given an overview of the stock from all the student organizations we service. Should be opt in for each organization
+* Interface for each organization
+* User interface
+
+    Student
+
+    Professor
