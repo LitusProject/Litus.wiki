@@ -30,7 +30,7 @@ The www-data user needs write permissions in /litus/data/ and all its files. Not
 
 # Step 4: Initialize Database
 
-First, you need to create all the necessary schema's:
+First, you need to create all the necessary schema's.
 
     CREATE SCHEMA acl AUTHORIZATION litus;
     CREATE SCHEMA br AUTHORIZATION litus;
