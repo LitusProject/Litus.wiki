@@ -36,6 +36,7 @@ First, you need to create all the necessary schema's.
     CREATE SCHEMA br AUTHORIZATION litus;
     CREATE SCHEMA cudi AUTHORIZATION litus;
     CREATE SCHEMA general AUTHORIZATION litus;
+    CREATE SCHEMA prof AUTHORIZATION litus;
     CREATE SCHEMA users AUTHORIZATION litus;
     CREATE SCHEMA syllabus AUTHORIZATION litus;
 
