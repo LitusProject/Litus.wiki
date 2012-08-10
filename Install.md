@@ -52,7 +52,7 @@ or
 
 Before you can install a bundle you need to add the English language:
 
-    INSERT INTO general.language VALUES(1, 'en', 'English')
+    INSERT INTO general.languages VALUES(1, 'en', 'English')
 
 The structure of your database will be created by Doctrine, but Doctrine doesn't have default values. To install these go to the following URL:
 
