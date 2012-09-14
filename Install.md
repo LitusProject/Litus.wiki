@@ -33,11 +33,14 @@ The www-data user needs write permissions in /litus/data/ and all its files. Not
 First, you need to create all the necessary schema's.
 
     CREATE SCHEMA acl AUTHORIZATION litus;
+    CREATE SCHEMA api AUTHORIZATION litus;
     CREATE SCHEMA br AUTHORIZATION litus;
     CREATE SCHEMA cudi AUTHORIZATION litus;
     CREATE SCHEMA general AUTHORIZATION litus;
+    CREATE SCHEMA logistics AUTHORIZATION litus;
     CREATE SCHEMA nodes AUTHORIZATION litus;
     CREATE SCHEMA users AUTHORIZATION litus;
+    CREATE SCHEMA shift AUTHORIZATION litus;
     CREATE SCHEMA syllabus AUTHORIZATION litus;
 
 Use the following command to create the structure of the database in postgres.
