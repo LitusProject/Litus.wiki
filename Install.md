@@ -36,12 +36,14 @@ First, you need to create all the necessary schema's.
     CREATE SCHEMA api AUTHORIZATION litus;
     CREATE SCHEMA br AUTHORIZATION litus;
     CREATE SCHEMA cudi AUTHORIZATION litus;
+    CREATE SCHEMA forms AUTHORIZATION litus;
+    CREATE SCHEMA gallery AUTHORIZATION litus;
     CREATE SCHEMA general AUTHORIZATION litus;
     CREATE SCHEMA logistics AUTHORIZATION litus;
     CREATE SCHEMA nodes AUTHORIZATION litus;
-    CREATE SCHEMA users AUTHORIZATION litus;
-    CREATE SCHEMA shift AUTHORIZATION litus;
+    CREATE SCHEMA shifts AUTHORIZATION litus;
     CREATE SCHEMA syllabus AUTHORIZATION litus;
+    CREATE SCHEMA users AUTHORIZATION litus;
 
 Use the following command to create the structure of the database in postgres.
 
