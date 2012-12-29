@@ -2,7 +2,7 @@
 
 # Document Style
 
-We use the standard phpDoc tags ([Cheat Sheet](http://2tbsp.com/system/files/phpdoc_cheatsheet.pdf)), using these small extra conventions:
+We use the standard phpDoc tags ([Cheat Sheet](http://2tbsp.com/system/files/phpdoc_cheatsheet.pdf)), using these small extra conventions.
 
 ## FQDN (Fully Qualified Domain Name)
 When a property holds an instance of a class, we use the FQDN of the class in the documentation.
