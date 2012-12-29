@@ -17,8 +17,7 @@ Each class should have the following documentation block.
     /**
      * [Class Description]
      *
-     * @author Pieter Maene <pieter.maene@litus.cc>
-     * @author Kristof Mariën <kristof.marien@litus.cc>
+     * @author John Doe <john.doe@litus.cc>
      */
 
 # Coding Style
