@@ -40,25 +40,28 @@ First, you need to create all the necessary schema's.
     CREATE SCHEMA gallery AUTHORIZATION litus;
     CREATE SCHEMA general AUTHORIZATION litus;
     CREATE SCHEMA logistics AUTHORIZATION litus;
+    CREATE SCHEMA mail AUTHORIZATION litus;
     CREATE SCHEMA nodes AUTHORIZATION litus;
+    CREATE SCHEMA publications AUTHORIZATION litus;
     CREATE SCHEMA shifts AUTHORIZATION litus;
+    CREATE SCHEMA sport AUTHORIZATION litus;
     CREATE SCHEMA syllabus AUTHORIZATION litus;
     CREATE SCHEMA users AUTHORIZATION litus;
 
-Use the following command to create the structure of the database in postgres.
+Use the following command to create the structure of the database in PostgreSQL.
 
-    bin/MistDoctrine/doctrine orm:schema-tool:create
+    bin/Doctrine/doctrine-module orm:schema-tool:create
 
 or
 
-    bin/MistDoctrine/doctrine orm:schema-tool:update --force
+    bin/Doctrine/doctrine-module orm:schema-tool:update --force
 
 # Step 5: Install Bundles
 
-Before you can install a bundle you need to add the English language:
+Before you can install a bundle you need to add the English language.
 
     INSERT INTO general.languages VALUES(1, 'en', 'English')
 
-The structure of your database will be created by Doctrine, but Doctrine doesn't have default values. To install these go to the following URL:
+The structure of your database will be created by Doctrine, but Doctrine doesn't have default values. To install these go to the following URL.
 
-    http://litus/admin/install/{bundleName}
+    http://litus/admin/install/all
