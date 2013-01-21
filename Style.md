@@ -35,14 +35,14 @@ Each class should have the following documentation block.
 * Names are camelCased, starting with a lowercase letter
 * Private and protected variables should be prepended with a _
 * In the property definition, the standard value should be specified:
-** null for objects
-** '' or a default value for strings
-** 0 or a default value for integers
+    * null for objects
+    * '' or a default value for strings
+    * 0 or a default value for integers
 
 ## Conditional and Loop Statements
 * There is a space after the keyword
 * The opening curly brace is on the same line as the keyword
-** The 'else' keyword is on the same line as the closing curly brace of the previous conditional statement
+    * The 'else' keyword is on the same line as the closing curly brace of the previous conditional statement
 
 _Example_
 
