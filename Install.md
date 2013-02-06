@@ -21,6 +21,7 @@ We also require a few PHP extensions (install these either through your package 
 * APC
 * INTL
 * MailParse
+* MCrypt
 * Mongo
 * OAuth
 
