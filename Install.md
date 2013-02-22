@@ -16,7 +16,7 @@ The Litus projects requires quite a few programs to be installed.
 * FOP (not mandatory, but needed to generate PDFs)
 * NPM with LESS
 
-We also require a few PHP extensions (install these either through your package manager, or if not available, through PECL).
+We also require a few PHP extensions (install these either using your package manager, or if not available, through PECL).
 
 * APC
 * INTL
@@ -24,6 +24,8 @@ We also require a few PHP extensions (install these either through your package 
 * MCrypt
 * Mongo
 * OAuth
+
+* Archive_Tar
 
 To install these, please look for tutorials on the internet.
 
