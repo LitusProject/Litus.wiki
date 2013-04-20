@@ -56,6 +56,7 @@ First, you need to create all the necessary schema's.
     CREATE SCHEMA mail AUTHORIZATION litus;
     CREATE SCHEMA nodes AUTHORIZATION litus;
     CREATE SCHEMA publications AUTHORIZATION litus;
+    CREATE SCHEMA quiz AUTHORIZATION litus;
     CREATE SCHEMA shifts AUTHORIZATION litus;
     CREATE SCHEMA sport AUTHORIZATION litus;
     CREATE SCHEMA syllabus AUTHORIZATION litus;
