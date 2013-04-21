@@ -43,32 +43,36 @@ The www-data user needs write permissions in */litus/data/* and all its files. N
 
 # Step 4: Initialize Database
 
-First, you need to create all the necessary schema's.
-
-    CREATE SCHEMA acl AUTHORIZATION litus;
-    CREATE SCHEMA api AUTHORIZATION litus;
-    CREATE SCHEMA br AUTHORIZATION litus;
-    CREATE SCHEMA cudi AUTHORIZATION litus;
-    CREATE SCHEMA forms AUTHORIZATION litus;
-    CREATE SCHEMA gallery AUTHORIZATION litus;
-    CREATE SCHEMA general AUTHORIZATION litus;
-    CREATE SCHEMA logistics AUTHORIZATION litus;
-    CREATE SCHEMA mail AUTHORIZATION litus;
-    CREATE SCHEMA nodes AUTHORIZATION litus;
-    CREATE SCHEMA publications AUTHORIZATION litus;
-    CREATE SCHEMA quiz AUTHORIZATION litus;
-    CREATE SCHEMA shifts AUTHORIZATION litus;
-    CREATE SCHEMA sport AUTHORIZATION litus;
-    CREATE SCHEMA syllabus AUTHORIZATION litus;
-    CREATE SCHEMA users AUTHORIZATION litus;
+```sql
+CREATE SCHEMA acl AUTHORIZATION litus;
+CREATE SCHEMA api AUTHORIZATION litus;
+CREATE SCHEMA br AUTHORIZATION litus;
+CREATE SCHEMA cudi AUTHORIZATION litus;
+CREATE SCHEMA forms AUTHORIZATION litus;
+CREATE SCHEMA gallery AUTHORIZATION litus;
+CREATE SCHEMA general AUTHORIZATION litus;
+CREATE SCHEMA logistics AUTHORIZATION litus;
+CREATE SCHEMA mail AUTHORIZATION litus;
+CREATE SCHEMA nodes AUTHORIZATION litus;
+CREATE SCHEMA publications AUTHORIZATION litus;
+CREATE SCHEMA quiz AUTHORIZATION litus;
+CREATE SCHEMA shifts AUTHORIZATION litus;
+CREATE SCHEMA sport AUTHORIZATION litus;
+CREATE SCHEMA syllabus AUTHORIZATION litus;
+CREATE SCHEMA users AUTHORIZATION litus;
+```
 
 Use the following command to create the structure of the database in PostgreSQL.
 
-    bin/Doctrine/doctrine-module orm:schema-tool:create
+```bash
+bin/Doctrine/doctrine-module orm:schema-tool:create
+```
 
 or
 
-    bin/Doctrine/doctrine-module orm:schema-tool:update --force
+```bash
+bin/Doctrine/doctrine-module orm:schema-tool:update --force
+```
 
 # Step 5: Install Bundles
 
