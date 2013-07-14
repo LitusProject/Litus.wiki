@@ -1,5 +1,3 @@
-# Style
-
 # Document Style
 
 We use the standard phpDoc tags ([Cheat Sheet](http://2tbsp.com/system/files/phpdoc_cheatsheet.pdf)), using these small extra conventions.
