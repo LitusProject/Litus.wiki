@@ -39,8 +39,18 @@ Navigate to the _config/_ directory. Here, you will the following configuration 
 
 # Step 3: Fix Permissions
 
-The user www-data needs (at least) rw- permission in the resources directory. This can be done via either ACLs or just by chowning the directory to the www-data user.
-The www-data user needs write permissions in the _data/_ directory and all its subfolders and files. Not doing this will not cause the application to fail, but it will generate a lot of warnings.
+The user Apache user needs write permissions on the following directories. This can be done via either ACLs or just by chowning the directory to that user.
+
+    data/banner/images
+    data/br/files
+    data/cache
+    data/calendar/posters
+    data/common/profile
+    data/cudi/files
+    data/hydrators
+    data/page/files
+    data/proxies
+    public/_assetic
 
 # Step 4: Initialize Database
 
