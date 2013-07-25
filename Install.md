@@ -31,7 +31,7 @@ To install these, please look for tutorials on the internet.
 
 # Step 2: Configuration
 
-Navigate to the following directory: */litus/config/*. Here, you will the following configuration files. For each of these, you need to make a copy, omitting the *.dist* extension.
+Navigate to the _config/_ directory. Here, you will the following configuration files. For each of these, you need to make a copy, omitting the _.dist_ extension.
 
 * database.config.php.dist: The database configuration
 * ldap.config.php.dist: The LDAP configuration
@@ -40,7 +40,7 @@ Navigate to the following directory: */litus/config/*. Here, you will the follow
 # Step 3: Fix Permissions
 
 The user www-data needs (at least) rw- permission in the resources directory. This can be done via either ACLs or just by chowning the directory to the www-data user.
-The www-data user needs write permissions in */litus/data/* and all its files. Not doing this will not cause the application to fail, but it will generate a lot of warnings.
+The www-data user needs write permissions in the _data/_ directory and all its subfolders and files. Not doing this will not cause the application to fail, but it will generate a lot of warnings.
 
 # Step 4: Initialize Database
 
