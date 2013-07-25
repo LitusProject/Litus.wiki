@@ -33,8 +33,9 @@ To install these, please look for tutorials on the internet.
 
 Navigate to the following directory: */litus/config/*. Here, you will the following configuration files. For each of these, you need to make a copy, omitting the *.dist* extension.
 
-* amon.config.php.dist: Amon instance configuration
 * database.config.php.dist: The database configuration
+* ldap.config.php.dist: The LDAP configuration
+* lilo.config.php.dist: Lilo instance configuration
 
 # Step 3: Fix Permissions
 
