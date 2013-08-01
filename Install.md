@@ -18,7 +18,6 @@ The Litus projects requires quite a few programs to be installed.
 
 We also require a few PHP extensions (install these either using your package manager, or if not available, through PECL or PEAR).
 
-* APC
 * INTL
 * MailParse
 * MCrypt
