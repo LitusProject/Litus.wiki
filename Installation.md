@@ -21,6 +21,7 @@ We also require a few PHP extensions (install these either using your package ma
 * MCrypt
 * Mongo
 * OAuth
+* Memcached
 
 * Archive_Tar
 
