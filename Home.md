@@ -4,4 +4,4 @@ Welcome to the Litus wiki!
 
 [Style](wiki/Style)
 
-[Install](wiki/Install)
+[Installation](wiki/Installation)
