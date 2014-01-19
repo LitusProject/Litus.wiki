@@ -12,7 +12,7 @@ The Litus projects requires quite a few programs to be installed.
 * PostgreSQL
 * phpPgAdmin (not mandatory, but it's advised to install this if you want to access the database yourself)
 * FOP (not mandatory, but needed to generate PDFs)
-* NPM with LESS
+* NPM with LESS ('sudo npm install -g less' will do the trick to install LESS, after npm is installed)
 
 We also require a few PHP extensions (install these either using your package manager, or if not available, through PECL or PEAR).
 
