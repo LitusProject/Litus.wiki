@@ -12,7 +12,7 @@ The Litus projects requires quite a few programs to be installed.
 * PostgreSQL
 * phpPgAdmin (not mandatory, but it's advised to install this if you want to access the database yourself)
 * FOP (not mandatory, but needed to generate PDFs)
-* NPM with LESS ('sudo npm install -g less' will do the trick on ubuntu to install LESS, after npm is installed)
+* NPM with LESS (`sudo npm install -g less` will do the trick on ubuntu to install LESS, after npm is installed)
 
 We also require a few PHP extensions (install these either using your package manager, or if not available, through PECL or PEAR).
 
@@ -36,7 +36,7 @@ Navigate to the _config/_ directory. Here, you will the following configuration 
 
 # Step 3: Fix Permissions
 
-The user Apache user needs write permissions on the following directories. This can be done via either ACLs or just by chowning the directory to that user.
+The user Apache user needs write permissions on the following directories. This can be done via either ACLs or just by chowning the directory to that user. Note that chowning may cause problems when pulling changes to any of those directories.
 
     data/banner/images
     data/br/files
@@ -84,13 +84,6 @@ bin/Doctrine/doctrine-module orm:schema-tool:update --force
 ```
 
 # Step 5: Install Bundles
-
-Before you can install a bundle you need to add the English language.
-
-```sql
-INSERT INTO general.languages VALUES(1, 'en', 'English');
-ALTER SEQUENCE general.languages_id_seq RESTART WITH 2;
-```
 
 The structure of your database will be created by Doctrine, but Doctrine doesn't have default values. To install these go to the following URL.
 
