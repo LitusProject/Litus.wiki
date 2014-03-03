@@ -48,6 +48,38 @@ The user Apache user needs write permissions on the following directories. This 
     data/proxies
     public/_assetic
 
+It can be easier to use ACLs for development builds, as these still allow you to edit the files yourself.
+
+On linux you can use the `setfacl` utility provided by the `acl` package. Make sure your FS supports ACLs out of the box (e.g. xfs) or that the filesystem is mounted with the appropriate options (add `acl` to the options in `/etc/fstab` for ext{2,3,4}).
+```bash
+setfacl -mu:www-data:rwx -md:u:www-data:rwx \
+    data/banner/images \
+    data/br/files \
+    data/cache \
+    data/calendar/posters \
+    data/common/profile \
+    data/cudi/files \
+    data/hydrators \
+    data/page/files \
+    data/proxies \
+    public/_assetic
+```
+
+On OS X, "simply" run
+```bash
+chmod -R +a "_www allow read,write,execute,delete,append,readattr,writeattr,readextattr,writeextattr,readsecurity,list,search,add_file,add_subdirectory,delete_child,directory_inherit,file_inherit" \
+    data/banner/images \
+    data/br/files \
+    data/cache \
+    data/calendar/posters \
+    data/common/profile \
+    data/cudi/files \
+    data/hydrators \
+    data/page/files \
+    data/proxies \
+    public/_assetic
+```
+
 # Step 4: Initialize Database
 
 ```sql
