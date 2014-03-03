@@ -105,13 +105,13 @@ CREATE SCHEMA users AUTHORIZATION litus;
 Use the following command to create the structure of the database in PostgreSQL.
 
 ```bash
-bin/Doctrine/doctrine-module orm:schema-tool:create
+php public/index.php orm:schema-tool:create
 ```
 
 or
 
 ```bash
-bin/Doctrine/doctrine-module orm:schema-tool:update --force
+php public/index.php orm:schema-tool:update --force
 ```
 
 # Step 5: Install Bundles
