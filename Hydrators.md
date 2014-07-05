@@ -235,7 +235,7 @@ If you need to create a new object, you can use `Form::hydrateObject`:
 $form = // get a form
 $form->setData($myData);
 $object = $form->hydrateObject();
-$entityManager->persists($object);
+$entityManager->persist($object);
 $entityManager->flush();
 ```
 
@@ -247,6 +247,6 @@ $object = new Entity($this->getAuthentication()->getPersonObject()); // e.g. an 
 $form->setData($myData);
 $form->hydrateObject($object);
 
-$entityManager->persists($object);
+$entityManager->persist($object);
 $entityManager->flush();
 ```
