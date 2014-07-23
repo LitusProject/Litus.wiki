@@ -1,0 +1,266 @@
+h1. Litus API write-down by Kristof Mariën
+Auth
+* Basic auth info
+* Global URL: /{language}/api/auth/{action}/
+* Actions:
+** getPerson: get person information
+
+h3. GetPerson POST request
+
+bc. {
+    'access_token': {access token}
+}
+
+p. or
+
+bc. {
+    'session': {session id}
+}
+
+p. or
+
+bc. {
+    'username': {the username}
+}
+
+h3. GetPerson result
+
+bc. {
+    'username': {the username},
+    'full_name': {the full name},
+    'email': {the email}
+}
+
+h1. Calendar
+* Get json of all active events
+* Global URL: /{language}/api/calendar/{action}/
+* Actions:
+** activeEvents: GET request, get an array of all active events
+** poster: POST request, get an image with the unique poster identifier
+
+h3. Event json structure
+
+bc. {
+    'id': {id},
+    'title': {title},
+    'content': {content in MarkDown},
+    'startDate' => {ISO 8601 date},
+    'endDate' => {ISO 8601 date or null},
+    'poster' => {unique poster identifier},
+    'location' => {location}
+}
+
+h3. Poster POST request
+
+bc. {
+    'poster': {unique poster identifier}
+}
+
+
+h1. Cudi
+* Communication with Cudi
+* Global URL: /{language}/api/cudi/{action}/
+* Actions: 
+** articles: POST request, get an array of all articles
+** book: POST request, book an article, returns list of all bookings
+** bookings: POST request, get an array of all bookings
+** cancelBooking: POST request, cancel a booking
+** currentSession: (POST request), get information about current session, if authenticated possibility to sign in
+** openingHours: GET request, get an array of all opening hours
+** signIn: POST request, sign in for current session
+
+h3. Articles POST request
+
+bc. {
+    'access_token': {access token}
+}
+
+h3. Articles array
+
+bc. {
+    'subjects': [
+        {
+            'id': {unique id of subject},
+            'title': {title of subject}
+        }
+    ],
+    'articles': [
+        {
+            'id': {unique id of article},
+            'title': {article title},
+            'subjects': [
+                {
+                    'id': {subject id},
+                    'mandatory': {flag whether this article is mandatory or not}
+                }
+            ],
+            'price': {article price},
+            'sold': {flag whether this article is already bought},
+            'bookable': {flag whether this article is bookable},
+            'unbookable': {flag whether this article is unbookable}
+        }
+    ]
+}
+
+h3. Book POST request
+
+bc. {
+    'access_token': {access token},
+    'id': {article id}
+}
+
+h3. Bookings POST request
+
+bc. {
+    'access_token': {access token}
+}
+
+h3. Bookings array
+
+bc. {
+    'bookings': [
+        {
+            'id': {unique identifier of booking},
+            'assigned': {flag whether this booking is already assigned},
+            'expirationDate': {ISO 8601 date},
+            'number': {number of articles in this booking},
+            'article': {article id}
+        }
+    ]
+    'articles': [ // articles not in default list
+        {
+            'id': {unique id of article},
+            'title': {article title},
+            'subjects': [
+                {
+                    'id': {subject id},
+                    'mandatory': {flag whether this article is mandatory or not}
+                }
+            ],
+            'price': {article price},
+            'sold': {flag whether this article is already bought},
+            'bookable': {flag whether this article is bookable},
+            'unbookable': {flag whether this article is unbookable}
+        }
+    ]
+}
+
+h3. CancelBooking POST request
+
+bc. {
+    'access_token': {access token},
+    'id': {booking id}
+}
+
+h3. CurrentSession POST request
+If this is not a post request, no extra information about sign in is given
+
+bc. {
+    'access_token': {access token},
+}
+
+h3. CurrentSession result
+
+bc. {
+    'status': {status of sale session open/closed},
+    'numberInQueue': {number of people in the queue},
+    'canSignIn': {Flag whether person can sign in}, 
+    'hasBookings': {Flag whether person has bookings, no bookings: unable to sign in}
+}
+
+h3. OpeningHours result
+
+bc. {
+    'startDate': {ISO 8601 date},
+    'endDate': {ISO 8601 date},
+    'comment': {string with extra info}
+}
+
+h3. SignIn POST request
+
+bc. {
+    'access_token': {access token},
+}
+
+h3. SignIn result
+
+bc. {
+    'status': {status of request: succes otherwise error thrown},
+    'number': {your number in the queue}
+}
+
+h1. Config
+* Get some config values, 
+* Global URL: /{language}/api/config/{action}/
+* Actions:
+** entries: GET request, get all config values
+
+h3. Config values
+* cudi.maximum_signin_distance: max distance in meters from cudi to allow sign in
+* cudi.location: the location of cudi
+* shift.signout_treshold: the threshold in seconds before a shift sign out is not allowed anymore
+
+h3. Entries result
+
+bc. {
+    {key}: {value}
+}
+
+h1. News
+* Get json of all news events
+* Global URL: /{language}/api/news/{action}/
+* Actions:
+** all: GET request, get an array of all news entries
+
+h3. News result
+
+bc. {
+    'id': {the unique identifier of the news entry},
+    'creationTime': {ISO 8601 date},
+    'endDate': {ISO 8601 date},
+    'message': {message in MarkDown}
+    'summary': {the summary in HTML}
+    'title': {the title}
+}
+
+h1. OAuth
+* OAuth
+* Global URL: /{language}/api/oauth/{action}[/identification/{identification}[/hash/{hash}]]/
+* Actions:
+** authorize: GET request, show login screen
+** shibboleth: redirect to this page after shibboleth authentication
+** token: POST request, get OAuth tokens
+
+h3. Authorize GET request
+
+bc. {
+    'response_type': 'code',
+    'client_id': {unique client identifier},
+    'redirect_uri': {the redirect URI}
+}
+
+h3. Token POST request
+
+bc. {
+    'grant_type': authorization_code/refresh_token,
+    'code': {the code of the user},
+    'client_id': {unique client identifier},
+}
+
+h3. Token result
+
+bc. {
+    'access_token': {token},
+    'expires_in': {expires in seconds},
+    'token_type': Bearer,
+    'refresh_token': {refresh token}
+}
+
+h1. Shift
+* Get all info of shifts
+* Global URL: /{language}/api/shift/{action}/
+* Actions:
+** active: POST request, Get an array of all shifts
+** responsible: POST request, Sign in as repsonsible
+** volunteer: POST request, Sign in as volunteer
+** signOut: POST request, Sign out
