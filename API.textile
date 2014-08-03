@@ -1,4 +1,5 @@
-h1. Litus API write-down by Kristof Mariën
+h1. Litus API
+
 Auth
 * Basic auth info
 * Global URL: /{language}/api/auth/{action}/
@@ -68,6 +69,7 @@ h1. Cudi
 ** currentSession: (POST request), get information about current session, if authenticated possibility to sign in
 ** openingHours: GET request, get an array of all opening hours
 ** signIn: POST request, sign in for current session
+** signInStatus: POST request, get status of user in cudi queue
 
 h3. Articles POST request
 
@@ -153,6 +155,7 @@ bc. {
 }
 
 h3. CurrentSession POST request
+
 If this is not a post request, no extra information about sign in is given
 
 bc. {
@@ -187,6 +190,20 @@ h3. SignIn result
 bc. {
     'status': {status of request: succes otherwise error thrown},
     'number': {your number in the queue}
+}
+
+h3. SignInStatus POST request
+
+bc. {
+    'access_token': {access token},
+}
+
+h3. SignInStatus result
+
+bc. {
+    'status': {status of person in queue},
+    'number': {your number in the queue},
+    'paydesk': {the pay desk number}
 }
 
 h1. Config
