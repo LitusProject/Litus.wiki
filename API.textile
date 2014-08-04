@@ -281,3 +281,60 @@ h1. Shift
 ** responsible: POST request, Sign in as repsonsible
 ** volunteer: POST request, Sign in as volunteer
 ** signOut: POST request, Sign out
+
+h3. Active POST request
+
+bc. {
+    'access_token': {access token},
+}
+
+h3. Active result
+
+bc. [
+    {
+        'id': {the id},
+        'canHaveAsResponsible': {boolean},
+        'canHaveAsVolunteer': {boolean},
+        'description': {the description},
+        'currentNbResponsibles': {integer},
+        'currentNbVolunteers': {integer},
+        'endDate': {ISO 8601 date},
+        'signedUp': {boolean},
+        'manager': {name of the manager},
+        'name': {name of the shift},
+        'nbResponsibles': {integer},
+        'nbVolunteers': {integer},
+        'startDate': {ISO 8601 date},
+        'location': {
+            'id': {the location id},
+            'latitude': {the latitude},
+            'longitude': {the longitude},
+            'name': {the location name},
+        },
+        'unit': {
+            'id': {the unit id},
+            'name': {the unit name},
+        }
+    }
+]
+
+h3. Responsible POST request
+
+bc. {
+    'access_token': {access token},
+    'id': {the id of the shift},
+}
+
+h3. Volunteer POST request
+
+bc. {
+    'access_token': {access token},
+    'id': {the id of the shift},
+}
+
+h3. SignOut POST request
+
+bc. {
+    'access_token': {access token},
+    'id': {the id of the shift},
+}
