@@ -116,8 +116,26 @@ bin/litus.sh orm:schema-tool:update --force
 
 # Step 5: Install Bundles
 
-The structure of your database will be created by Doctrine, but Doctrine doesn't have default values. To install these go to the following URL.
+The structure of your database will be created by Doctrine, but Doctrine doesn't have default values. To install these, execute the following command.
 
 ```bash
 bin/litus.sh install:all
 ```
+
+# Future: updating
+
+In the future you will have to update the database schema regularly.
+While you can simply run
+```bash
+bin/litus.sh orm:schema-tool:update --force
+```
+this will only work for some changes. Other changes (renaming of a
+column, adding a column &hellip;) cannot automatically be performed
+by Doctrine.  
+That's why you should always use
+```bash
+bin/update.sh
+```
+to update your database schema to the latest version. This script
+also runs `install:all` again to make sure everything is configured
+properly. It also rebuilds all assets used by Assetic.
