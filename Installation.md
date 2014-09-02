@@ -82,26 +82,6 @@ chmod -R +a "_www allow read,write,execute,delete,append,readattr,writeattr,read
 
 # Step 4: Initialize Database
 
-```sql
-CREATE SCHEMA acl AUTHORIZATION litus;
-CREATE SCHEMA api AUTHORIZATION litus;
-CREATE SCHEMA br AUTHORIZATION litus;
-CREATE SCHEMA cudi AUTHORIZATION litus;
-CREATE SCHEMA forms AUTHORIZATION litus;
-CREATE SCHEMA gallery AUTHORIZATION litus;
-CREATE SCHEMA general AUTHORIZATION litus;
-CREATE SCHEMA logistics AUTHORIZATION litus;
-CREATE SCHEMA mail AUTHORIZATION litus;
-CREATE SCHEMA nodes AUTHORIZATION litus;
-CREATE SCHEMA publications AUTHORIZATION litus;
-CREATE SCHEMA quiz AUTHORIZATION litus;
-CREATE SCHEMA shifts AUTHORIZATION litus;
-CREATE SCHEMA sport AUTHORIZATION litus;
-CREATE SCHEMA syllabus AUTHORIZATION litus;
-CREATE SCHEMA tickets AUTHORIZATION litus;
-CREATE SCHEMA users AUTHORIZATION litus;
-```
-
 Use the following command to create the structure of the database in PostgreSQL.
 
 ```bash
