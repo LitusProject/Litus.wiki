@@ -41,12 +41,16 @@ The user Apache user needs write permissions on the following directories. This 
     data/br/files
     data/cache
     data/calendar/posters
-    data/common/profile
     data/cudi/files
     data/hydrators
     data/page/files
     data/proxies
     public/_assetic
+    public/_br/img
+    public/_common/profile
+    public/_gallery/albums
+    public/_publications/html
+    public/_publications/pdf
 
 It can be easier to use ACLs for development builds, as these still allow you to edit the files yourself.
 
@@ -57,12 +61,16 @@ setfacl -mu:www-data:rwx -md:u:www-data:rwx \
     data/br/files \
     data/cache \
     data/calendar/posters \
-    data/common/profile \
     data/cudi/files \
     data/hydrators \
     data/page/files \
     data/proxies \
-    public/_assetic
+    public/_assetic \
+    public/_br/img \
+    public/_common/profile \
+    public/_gallery/albums \
+    public/_publications/html \
+    public/_publications/pdf
 ```
 
 On OS X, "simply" run
@@ -77,7 +85,12 @@ chmod -R +a "_www allow read,write,execute,delete,append,readattr,writeattr,read
     data/hydrators \
     data/page/files \
     data/proxies \
-    public/_assetic
+    public/_assetic \
+    public/_br/img \
+    public/_common/profile \
+    public/_gallery/albums \
+    public/_publications/html \
+    public/_publications/pdf
 ```
 
 # Step 4: Initialize Database
@@ -102,7 +115,7 @@ The structure of your database will be created by Doctrine, but Doctrine doesn't
 bin/litus.sh install:all
 ```
 
-# Future: updating
+# Future: Updating
 
 In the future you will have to update the database schema regularly.
 While you can simply run
