@@ -80,7 +80,6 @@ chmod -R +a "_www allow read,write,execute,delete,append,readattr,writeattr,read
     data/br/files \
     data/cache \
     data/calendar/posters \
-    data/common/profile \
     data/cudi/files \
     data/hydrators \
     data/page/files \
