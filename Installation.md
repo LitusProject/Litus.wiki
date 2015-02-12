@@ -8,7 +8,7 @@ This page tells you what you need to do to install the Litus software, besides s
 The Litus projects requires quite a few programs to be installed.
 
 * Apache 2 (or any other web server with php)
-* PHP5 (At least PHP5.4 is required for some features)
+* PHP5 (At least PHP5.5 is required for some features)
 * PostgreSQL
 * phpPgAdmin (not mandatory, but it's advised to install this if you want to access the database yourself)
 * FOP (not mandatory, but needed to generate PDFs)
