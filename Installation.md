@@ -18,8 +18,9 @@ We also require a few PHP extensions (install these either using your package ma
 
 * php7.2-intl
 * php-mailparse
-* php7.2-mongodb
 * php-memcached
+* php7.2-mongodb
+* php7.2-xml
 
 * Archive_Tar
 
