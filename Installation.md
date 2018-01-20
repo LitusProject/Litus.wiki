@@ -8,19 +8,18 @@ This page tells you what you need to do to install the Litus software, besides s
 The Litus projects requires quite a few programs to be installed.
 
 * Apache 2 (or any other web server with php)
-* PHP5 (At least PHP5.5 is required for some features)
+* PHP7 (backwards compatible with PHP5.6)
 * PostgreSQL
 * phpPgAdmin (not mandatory, but it's advised to install this if you want to access the database yourself)
 * FOP (not mandatory, but needed to generate PDFs)
-* NPM with LESS (`sudo npm install -g less` will do the trick on ubuntu to install LESS, after npm is installed)
+* NPM with LESS (install node from [https://github.com/nodesource/distributions](https://github.com/nodesource/distributions), then run `sudo npm install -g less`)
 
 We also require a few PHP extensions (install these either using your package manager, or if not available, through PECL or PEAR).
 
-* INTL
-* MailParse
-* Mongo
-* OAuth
-* Memcached
+* php7.2-intl
+* php-mailparse
+* php7.2-mongodb
+* php-memcached
 
 * Archive_Tar
 
@@ -116,15 +115,11 @@ bin/litus.sh install:all
 
 # Future: Updating
 
-In the future you will have to update the database schema regularly.
-While you can simply run
+In the future you will have to update the database schema regularly. While you can simply run
 ```bash
 bin/litus.sh orm:schema-tool:update --force
 ```
-this will only work for some changes. Other changes (renaming of a
-column, adding a column &hellip;) cannot automatically be performed
-by Doctrine.  
-That's why you should always use
+this will only work for some changes. Other changes (renaming of a column, adding a column &hellip;) cannot automatically be performed by Doctrine.   That's why you should always use
 ```bash
 bin/update.sh
 ```
