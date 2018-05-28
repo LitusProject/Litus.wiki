@@ -16,10 +16,11 @@ The Litus projects requires quite a few programs to be installed.
 
 We also require a few PHP extensions (install these either using your package manager, or if not available, through PECL or PEAR).
 
-* php7.2-intl
+* php-imagick
 * php-mailparse
 * php-memcached
 * php-mongodb
+* php7.2-intl
 * php7.2-pgsql
 * php7.2-xml
 * php7.2-zip
