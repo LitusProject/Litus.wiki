@@ -11,8 +11,8 @@ The Litus projects requires quite a few programs to be installed.
 * PHP7 (backwards compatible with PHP5.6)
 * PostgreSQL
 * phpPgAdmin (not mandatory, but it's advised to install this if you want to access the database yourself)
-* FOP (not mandatory, but needed to generate PDFs)
 * NPM with LESS (install node from [https://github.com/nodesource/distributions](https://github.com/nodesource/distributions), then run `sudo npm install -g less@1.7.5`)
+* FOP (not mandatory, but needed to generate PDFs)
 
 We also require a few PHP extensions (install these either using your package manager, or if not available, through PECL or PEAR).
 
