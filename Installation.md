@@ -27,8 +27,6 @@ We also require a few PHP extensions (install these either using your package ma
 * php7.2-xml
 * php7.2-zip
 
-* Archive_Tar
-
 To install these, please look for tutorials on the internet.
 
 # Step 2: Configuration
