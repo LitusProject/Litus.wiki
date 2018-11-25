@@ -18,8 +18,8 @@ We also require a few PHP extensions (install these either using your package ma
 
 * php-imagick
 * php-mailparse
-* php-memcached
 * php-mongodb
+* php-redis
 * php7.2-curl
 * php7.2-intl
 * php7.2-pgsql
