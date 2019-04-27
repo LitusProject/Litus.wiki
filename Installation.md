@@ -1,7 +1,6 @@
 # Why do we need this page?
 
-The reason we need this page is quite simple. This project is more than just php code. It requires more than just access to the php code. The database has to be created, the apache user (www-data on linux) needs permission to read all the code and permission to write to parts of it.
-This page tells you what you need to do to install the Litus software, besides simply checking out the code.
+The reason we need this page is quite simple. This project is more than just php code. It requires more than just access to the php code. The database has to be created, the web server user (www-data on most Linux distributions) needs permission to read all the code and permission to write to parts of it. This page tells you what you need to do to install the Litus software, besides simply checking out the code.
 
 # Step 1: Install
 
@@ -59,7 +58,7 @@ The user Apache user needs write permissions on the following directories. This 
 
 It can be easier to use ACLs for development builds, as these still allow you to edit the files yourself.
 
-On linux you can use the `setfacl` utility provided by the `acl` package. Make sure your FS supports ACLs out of the box (e.g. xfs) or that the filesystem is mounted with the appropriate options (add `acl` to the options in `/etc/fstab` for ext{2,3,4}).
+On linux you can use the `setfacl` utility provided by the `acl` package. Make sure your FS supports ACLs out of the box (e.g. XFS) or that the filesystem is mounted with the appropriate options (add `acl` to the options in `/etc/fstab` for EXT{2,3,4}).
 ```bash
 setfacl -mu:www-data:rwx -md:u:www-data:rwx \
     data/banner/images \
