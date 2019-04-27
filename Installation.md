@@ -110,10 +110,16 @@ or
 php bin/doctrine.php orm:schema-tool:update --force
 ```
 
-We then need to tell Doctrine about all existing migrations:
+We finally need to tell Doctrine about all existing migrations.
 
 ```bash
 php bin/doctrine.php migrations:version --add --all --no-interaction
+```
+
+When you change the database structure (e.g., by creating a new entity or adding a column), run the following command to generate a new migration version.
+
+```bash
+php bin/doctrine.php migrations:diff
 ```
 
 # Step 5: Install Bundles
