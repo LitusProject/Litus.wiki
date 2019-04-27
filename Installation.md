@@ -7,18 +7,18 @@ This page tells you what you need to do to install the Litus software, besides s
 
 The Litus projects requires quite a few programs to be installed.
 
-* Apache 2 (or any other web server with php)
-* PHP7 (backwards compatible with PHP5.6)
-* PostgreSQL
+* Caddy (or any other web server with PHP)
+* PHP7.2 or later (backwards compatible with PHP5.6)
 * NPM with LESS (install node from [https://github.com/nodesource/distributions](https://github.com/nodesource/distributions), then run `sudo npm install -g less@1.7.5`)
+* PostgreSQL
+* Redis
 * FOP (optional, but needed to generate PDFs)
-* phpPgAdmin (optional, but it's advised to install this if you want to access the database yourself)
+* pgweb (optional, but it's advised to install this if you want to access the database yourself)
 
 We also require a few PHP extensions (install these either using your package manager, or if not available, through PECL or PEAR).
 
 * php-imagick
 * php-mailparse
-* php-mongodb
 * php-redis
 * php7.2-curl
 * php7.2-intl
@@ -33,8 +33,10 @@ To install these, please look for tutorials on the internet.
 
 Navigate to the _config/_ directory. Here, you will the following configuration files. For each of these, you need to make a copy, omitting the _.dist_ extension.
 
-* database.config.php.dist: The database configuration
-* lilo.config.php.dist: Lilo instance configuration
+* database.config.php.dist
+* proxy.config.php.dist
+* redis.config.php.dist
+* session.config.php.dist
 
 # Step 3: Fix Permissions
 
@@ -100,13 +102,19 @@ chmod -R +a "_www allow read,write,execute,delete,append,readattr,writeattr,read
 Use the following command to create the structure of the database in PostgreSQL.
 
 ```bash
-bin/litus.sh orm:schema-tool:create
+php bin/doctrine.php orm:schema-tool:create
 ```
 
 or
 
 ```bash
-bin/litus.sh orm:schema-tool:update --force
+php bin/doctrine.php orm:schema-tool:update --force
+```
+
+We then need to tell Doctrine about all existing migrations:
+
+```bash
+php bin/doctrine.php migrations:version --add --all --no-interaction
 ```
 
 # Step 5: Install Bundles
@@ -114,19 +122,20 @@ bin/litus.sh orm:schema-tool:update --force
 The structure of your database will be created by Doctrine, but Doctrine doesn't have default values. To install these, execute the following command.
 
 ```bash
-bin/litus.sh install:all
+php bin/console.php install:all
 ```
 
 # Future: Updating
 
 In the future you will have to update the database schema regularly. While you can simply run
+
 ```bash
-bin/litus.sh orm:schema-tool:update --force
+php bin/doctrine.php migrations:migrate --no-interaction
 ```
-this will only work for some changes. Other changes (renaming of a column, adding a column &hellip;) cannot automatically be performed by Doctrine.   That's why you should always use
+
+this will only work for some changes. Other changes (renaming of a column, adding a column, &hellip;) cannot automatically be performed by Doctrine. That's why you should always use
+
 ```bash
 bin/update.sh
 ```
-to update your database schema to the latest version. This script
-also runs `install:all` again to make sure everything is configured
-properly. It also rebuilds all assets used by Assetic.
+to update your database schema to the latest version. This script also runs `install:all` again to make sure everything is configured properly. It also rebuilds all assets used by Assetic.
