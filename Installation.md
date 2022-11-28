@@ -39,6 +39,9 @@ Navigate to the _config/_ directory. Here, you will the following configuration 
 * session.config.php.dist
 * sentry.config.php.dist
 
+In redis.config.php: set 'host' => 'localhost'
+In session.config.php: remove vtk.be from cookie domain
+
 # Step 3: Fix Permissions
 
 The user Apache user needs write permissions on the following directories. This can be done via either ACLs or just by chowning the directory to that user. Note that chowning may cause problems when pulling changes to any of those directories.
