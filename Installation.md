@@ -33,9 +33,11 @@ To install these, please look for tutorials on the internet.
 Navigate to the _config/_ directory. Here, you will the following configuration files. For each of these, you need to make a copy, omitting the _.dist_ extension.
 
 * database.config.php.dist
+* google.config.php.dist
 * proxy.config.php.dist
 * redis.config.php.dist
 * session.config.php.dist
+* sentry.config.php.dist
 
 # Step 3: Fix Permissions
 
