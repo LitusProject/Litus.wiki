@@ -40,6 +40,7 @@ Navigate to the _config/_ directory. Here, you will the following configuration 
 * sentry.config.php.dist
 
 In redis.config.php: set 'host' => 'localhost'
+
 In session.config.php: remove vtk.be from cookie domain
 
 # Step 3: Fix Permissions
